@@ -2,42 +2,79 @@ grammar project_part_3;
 
 start : ( INDENT? statement | NEWLINE )* EOF ;
 
-statement : assignment 
-          | if_statement
-          | while_loop
-          | for_loop
-          ;
+statement 
+    : assignment 
+    | if_statement
+    | while_loop
+    | for_loop
+    ;
 
 assignment : ID assignment_operator expression ;
 
-assignment_operator : '=' | '+=' | '-=' | '*=' | '/=' ;
+assignment_operator 
+    : '=' 
+    | '+=' 
+    | '-=' 
+    | '*=' 
+    | '/=' 
+    ;
 
-expression : '(' expression ')' 
-           | function_call
-           | ( '*' | '/' | '%' | '+' | '-' ) expression
-           | expression ( '*' | '/' | '%' | '+' | '-' ) expression
-           | expression comparison_operator expression
-           | NOT expression
-           | expression AND expression
-           | expression OR expression
-           | array
-           | STRING | FLOAT | INT | BOOL | ID
-           ;
+comparison_operator 
+    : '<' 
+    | '<=' 
+    | '>' 
+    | '>=' 
+    | '==' 
+    | '!=' 
+    ;
 
-comparison_operator : '<' | '<=' | '>' | '>=' | '==' | '!=' ;
+arithmetic_operator
+    : '*' 
+    | '/' 
+    | '%' 
+    | '+' 
+    | '-'
+    ;
+
+data_type
+    : array 
+    | STRING 
+    | FLOAT 
+    | INT 
+    | BOOL 
+    | ID 
+    ;
+
+expression 
+    : '(' expression ')' 
+    | function_call
+
+    | ( '+' | '-' ) expression
+
+    | expression arithmetic_operator expression
+
+    | expression comparison_operator expression
+
+    | NOT expression
+    | expression AND expression
+    | expression OR expression
+
+    | data_type
+    ;
 
 function_call : ID '(' ( expression ( ',' expression )* )? ')' ;
 
-if_statement : IF expression ':' suite 
-              ( INDENT? ELIF expression ':' suite )*
-              ( INDENT? ELSE ':' suite )?
-              ;
+if_statement 
+    : IF expression ':' block 
+    ( INDENT? ELIF expression ':' block )*
+    ( INDENT? ELSE ':' block )?
+    ;
 
-while_loop : WHILE expression ':' suite ;
+while_loop : WHILE expression ':' block ;
 
-for_loop : FOR ID IN expression ':' suite ;
+for_loop : FOR ID IN expression ':' block ;
 
-suite : ( INDENT? statement )+ NEWLINE* ;
+block : ( INDENT? statement )+ NEWLINE* ;
 
 IF : 'if' ;
 ELIF : 'elif' ;
