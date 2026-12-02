@@ -74,7 +74,7 @@ while_loop : WHILE expression ':' block ;
 
 for_loop : FOR ID IN expression ':' block ;
 
-block : ( INDENT? statement )+ NEWLINE* ;
+block : ( INDENT statement )+ NEWLINE* ;
 
 IF : 'if' ;
 ELIF : 'elif' ;
