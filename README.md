@@ -16,6 +16,9 @@ Include the requirements that are required for your parser. For example, what ar
 ## How to use/run
 Write a “How to use/run” the parser.
 
+--- HOW TO GENERATE LEXER AND PARSER ---
+java -jar antlr-4.13.2-complete.jar -o ./generated_output -Dlanguage=Python3 [deliverable/project.g4]
+
 ## Demonstration Video
 *embed here later*
 
